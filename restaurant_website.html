@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Saffron Table — fresh Indian flavours, warm hospitality, and memorable dining." />
+  <title>Saffron Table | Good Food, Good Moments</title>
+  <style>
+    :root{--ink:#201b17;--cream:#fffaf2;--muted:#766d63;--orange:#d66b36;--green:#314c3b;--line:#eadfce}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#fffaf2ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Georgia,serif;font-size:1.55rem;font-weight:bold;letter-spacing:-.5px}.brand span{color:var(--orange)}
+    .links{display:flex;gap:28px;align-items:center;font-size:.94rem}.links a:hover{color:var(--orange)}.nav-cta,.btn{background:var(--orange);color:white;padding:12px 19px;border-radius:4px;font-weight:bold;display:inline-block;border:0;cursor:pointer}
+    .menu-toggle{display:none;background:none;border:0;font-size:1.6rem}
+    .hero{min-height:620px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:48px;padding:70px 0}
+    .eyebrow{color:var(--orange);font-size:.78rem;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.12}h1{font-size:clamp(3.1rem,6vw,5.4rem);margin:18px 0}h1 em{color:var(--orange);font-weight:normal}
+    .hero p{color:var(--muted);font-size:1.08rem;max-width:490px;margin-bottom:28px}.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    .hero-photo{height:500px;border-radius:48% 48% 8px 8px;overflow:hidden;background:linear-gradient(145deg,#5b321e,#d88b4d 48%,#344a35);position:relative}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-note{position:absolute;bottom:22px;left:22px;background:#fffaf2;padding:12px 17px;border-radius:3px;font-family:Georgia,serif}
+    .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;color:var(--muted);text-align:center;font-size:.9rem;letter-spacing:.5px}
+    section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.section-head h2{font-size:clamp(2.3rem,4vw,3.5rem);margin:12px 0}.section-head p{color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dish{background:#fff;border:1px solid var(--line);padding:14px;border-radius:8px}.dish img{width:100%;height:190px;object-fit:cover;border-radius:5px}.dish-top{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-top:15px}.dish h3{font-size:1.35rem;margin:0}.price{color:var(--orange);font-weight:bold;white-space:nowrap}.dish p{color:var(--muted);font-size:.92rem;margin:8px 0 5px}
+    .story{background:var(--green);color:#fffaf2}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.story-photo{height:420px;border-radius:8px;overflow:hidden}.story-photo img{width:100%;height:100%;object-fit:cover}.story h2{font-size:clamp(2.4rem,4vw,3.8rem);margin:15px 0}.story p{color:#e2e5db}.story .eyebrow{color:#efb17f}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:35px}.feature{border-top:1px solid #ffffff55;padding-top:18px}.feature strong{display:block;font-family:Georgia,serif;font-size:1.2rem;margin-bottom:5px}
+    .booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}.booking h2{font-size:clamp(2.4rem,4vw,3.5rem);margin:12px 0}.booking-copy p{color:var(--muted)}.details{margin-top:28px}.details div{margin:13px 0}.details b{display:block}
+    form{background:#fff;padding:28px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:.85rem;font-weight:bold}input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;background:#fffaf7;font:inherit;margin-top:6px;color:var(--ink)}.full{grid-column:1/-1}form button{font:inherit}.message{grid-column:1/-1;color:var(--green);font-weight:bold;min-height:24px}
+    footer{background:#201b17;color:#f9f1e5;padding:45px 0}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}.footer-row p{color:#c9bfb2;margin:5px 0}.footer-links{display:flex;gap:20px;color:#e5d9c9;font-size:.9rem}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:55px 0}.hero-photo{height:380px;grid-row:1}.menu-grid{grid-template-columns:1fr 1fr}.story-grid,.booking{grid-template-columns:1fr}.story-photo{height:330px}.links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--cream);padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}}
+    @media(max-width:540px){section{padding:65px 0}.menu-grid,.features{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.hero-photo{height:310px}.footer-row{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">Saffron<span> Table.</span></a>
+    <div class="links" id="navLinks">
+      <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#story">Our Story</a><a href="#visit">Visit Us</a>
+    </div>
+    <a class="nav-cta" href="#visit">Book a Table</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Fresh ingredients · Honest flavours</div>
+      <h1>Good food.<br><em>Great moments.</em></h1>
+      <p>Discover vibrant Indian favourites, made with fresh ingredients and served with the warmth that makes every meal feel special.</p>
+      <div class="hero-actions"><a class="btn" href="#menu">Explore Our Menu</a><a class="btn secondary" href="#visit">Reserve a Table</a></div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1100&q=85" alt="Colourful Indian meal served on a table">
+      <div class="photo-note">Made fresh. Served with love.</div>
+    </div>
+  </div>
+  <div class="trust">FRESHLY PREPARED &nbsp; • &nbsp; LOCAL INGREDIENTS &nbsp; • &nbsp; WARM HOSPITALITY</div>
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A taste to remember</div><h2>Guest favourites</h2><p>A few highlights from our kitchen. Ask our team about today's specials and vegetarian options.</p></div>
+      <div class="menu-grid">
+        <article class="dish"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=85" alt="Indian curry"><div class="dish-top"><h3>House Special Curry</h3><span class="price">₹289</span></div><p>A rich, aromatic curry with a balanced blend of house spices.</p></article>
+        <article class="dish"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=85" alt="Biryani rice dish"><div class="dish-top"><h3>Signature Biryani</h3><span class="price">₹329</span></div><p>Fragrant basmati rice layered with herbs and traditional flavours.</p></article>
+        <article class="dish"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85" alt="Indian samosas"><div class="dish-top"><h3>Crispy Samosas</h3><span class="price">₹149</span></div><p>Golden pastry filled with a gently spiced, savoury filling.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-photo"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=85" alt="Warm and welcoming restaurant interior"></div>
+      <div><div class="eyebrow">A little about us</div><h2>Where every meal feels like a celebration.</h2><p>At Saffron Table, we believe memorable dining starts with thoughtful cooking and genuine hospitality. Our kitchen brings familiar favourites and fresh ideas together, so there's always something worth sharing.</p>
+        <div class="features"><div class="feature"><strong>Fresh daily</strong><span>Prepared with care</span></div><div class="feature"><strong>Made to share</strong><span>Food brings us together</span></div><div class="feature"><strong>Feel at home</strong><span>Friendly, relaxed service</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="visit">
+    <div class="wrap booking">
+      <div class="booking-copy"><div class="eyebrow">Come on in</div><h2>Save your seat.</h2><p>Planning a family meal, a catch-up with friends, or a special occasion? Send us a reservation request.</p>
+        <div class="details"><div><b>Address</b>123 Food Street, Chennai, Tamil Nadu</div><div><b>Opening hours</b>Monday–Sunday · 11:00 AM–10:30 PM</div><div><b>Call us</b>+91 98765 43210</div></div>
+      </div>
+      <form id="bookingForm">
+        <div><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div>
+        <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+91 ..." required></div>
+        <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+        <div><label for="time">Time</label><select id="time" name="time" required><option value="">Choose a time</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>7:00 PM</option><option>8:30 PM</option></select></div>
+        <div class="full"><label for="guests">Number of guests</label><select id="guests" name="guests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select></div>
+        <div class="full"><button class="btn" type="submit">Send Reservation Request</button></div>
+        <div class="message" id="formMessage" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><div><a class="brand" href="#home">Saffron<span> Table.</span></a><p>Good food. Great moments.</p></div><div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#visit">Contact</a></div><p>© <span id="year"></span> Saffron Table. All rights reserved.</p></div></footer>
+<script>
+  const toggle=document.getElementById('menuToggle');
+  const links=document.getElementById('navLinks');
+  toggle.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('date').min=new Date().toISOString().split('T')[0];
+  document.getElementById('bookingForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const data=new FormData(this);
+    document.getElementById('formMessage').textContent=
+      `Thanks, ${data.get('name')}! Your request is ready. Please call the restaurant to confirm your booking.`;
+    this.reset();
+    document.getElementById('date').min=new Date().toISOString().split('T')[0];
+  });
+</script>
+</body>
+</html>
